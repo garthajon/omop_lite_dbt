@@ -1,0 +1,35 @@
+name: omop_lite_snowflake
+version: "1.0.0"
+config-version: 2
+profile: omop_lite_snowflake
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  omop_lite_snowflake:
+    omop_lite:
+      +database: "OMOP"
+      +schema: "OMOPLITE"
+      +materialized: table
+      +transient: false
+      clinical:
+        +tags: ["omop_lite", "clinical"]
+      vocabulary:
+        +tags: ["omop_lite", "vocabulary"]
+      metadata:
+        +tags: ["omop_lite", "metadata"]
+      other:
+        +tags: ["omop_lite", "other"]
+
+seeds:
+  omop_lite_snowflake:
+    synthetic_100:
+      +schema: OMOPLITE
+      +database: OMOP
+      +quote_columns: false
+      +delimiter: "\t"
+      +header: true
+      +quote: '"'
