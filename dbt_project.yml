@@ -19,17 +19,9 @@ models:
         +tags: ["omop_lite", "clinical"]
       vocabulary:
         +tags: ["omop_lite", "vocabulary"]
-      metadata:
-        +tags: ["omop_lite", "metadata"]
-      other:
-        +tags: ["omop_lite", "other"]
 
-seeds:
-  omop_lite_snowflake:
-    synthetic_100:
-      +schema: OMOPLITE
-      +database: OMOP
-      +quote_columns: false
-      +delimiter: "\t"
-      +header: true
-      +quote: '"'
+#seeds:
+#  omop_lite_snowflake:
+#    synthetic_100:
+#      +quote_columns: false
+#      +delimiter: "\t"
