@@ -1,3 +1,8 @@
-{{ config(alias="CONDITION_OCCURRENCE") }}
+{{
+	config(
+		materialized = 'table',
+		tags = ['OMOP_LITE']
+	)
+}}
 select *
-from {{ ref('condition_occurrence') }}
+from {{ ref('CONDITION_OCCURRENCE') }}

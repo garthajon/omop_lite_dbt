@@ -1,3 +1,8 @@
-{{ config(alias="CONCEPT_CLASS") }}
+{{
+	config(
+		materialized = 'table',
+		tags = ['OMOP_LITE']
+	)
+}}
 select *
-from {{ ref('concept_class') }}
+from {{ ref('CONCEPT_CLASS') }}

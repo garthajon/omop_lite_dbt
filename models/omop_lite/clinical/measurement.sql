@@ -1,3 +1,8 @@
-{{ config(alias="MEASUREMENT") }}
+{{
+	config(
+		materialized = 'table',
+		tags = ['OMOP_LITE']
+	)
+}}
 select *
-from {{ ref('measurement') }}
+from {{ ref('MEASUREMENT') }}

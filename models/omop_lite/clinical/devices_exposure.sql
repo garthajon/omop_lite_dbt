@@ -1,3 +1,8 @@
-{{ config(alias="DEVICES_EXPOSURE") }}
+{{
+	config(
+		materialized = 'table',
+		tags = ['OMOP_LITE']
+	)
+}}
 select *
-from {{ ref('devices_exposure') }}
+from {{ ref('DEVICES_EXPOSURE') }}

@@ -1,3 +1,8 @@
-{{ config(alias="DOMAIN") }}
+{{
+	config(
+		materialized = 'table',
+		tags = ['OMOP_LITE']
+	)
+}}
 select *
-from {{ ref('domain') }}
+from {{ ref('DOMAIN') }}

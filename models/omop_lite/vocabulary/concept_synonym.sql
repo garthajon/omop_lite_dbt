@@ -1,3 +1,8 @@
-{{ config(alias="CONCEPT_SYNONYM") }}
+{{
+	config(
+		materialized = 'table',
+		tags = ['OMOP_LITE']
+	)
+}}
 select *
-from {{ ref('concept_synonym') }}
+from {{ ref('CONCEPT_SYNONYM') }}

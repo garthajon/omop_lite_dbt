@@ -1,3 +1,3 @@
 {{ config(alias="DEATH") }}
 select *
-from {{ ref('death') }}
+from {{ ref('DEATH') }}

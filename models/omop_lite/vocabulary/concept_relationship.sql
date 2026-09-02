@@ -1,3 +1,8 @@
-{{ config(alias="CONCEPT_RELATIONSHIP") }}
+{{
+	config(
+		materialized = 'table',
+		tags = ['OMOP_LITE']
+	)
+}}
 select *
-from {{ ref('concept_relationship') }}
+from {{ ref('CONCEPT_RELATIONSHIP') }}

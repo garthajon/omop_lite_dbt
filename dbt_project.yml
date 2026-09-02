@@ -20,8 +20,8 @@ models:
       vocabulary:
         +tags: ["omop_lite", "vocabulary"]
 
-#seeds:
-#  omop_lite_snowflake:
-#    synthetic_100:
-#      +quote_columns: false
-#      +delimiter: "\t"
+seeds:
+  omop_lite_snowflake:
+    synthetic_100:
+      +quote_columns: false
+      +delimiter: "\t"

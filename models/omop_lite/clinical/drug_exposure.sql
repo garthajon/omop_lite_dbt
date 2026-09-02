@@ -1,3 +1,8 @@
-{{ config(alias="DRUG_EXPOSURE") }}
+{{
+	config(
+		materialized = 'table',
+		tags = ['OMOP_LITE']
+	)
+}}
 select *
-from {{ ref('drug_exposure') }}
+from {{ ref('DRUG_EXPOSURE') }}

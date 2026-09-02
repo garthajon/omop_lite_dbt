@@ -1,3 +1,8 @@
-{{ config(alias="VOCABULARY") }}
+{{
+	config(
+		materialized = 'table',
+		tags = ['OMOP_LITE']
+	)
+}}
 select *
-from {{ ref('vocabulary') }}
+from {{ ref('VOCABULARY') }}
